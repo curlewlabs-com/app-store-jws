@@ -51,9 +51,8 @@ jobs:
             import assert from "node:assert/strict";
             import { appleRootCertificate, verifyAppleSignedData } from "@curlewlabs-com/app-store-jws";
             import { jwsPart, signAsAppleTest, TEST_CHAIN, TEST_CHAIN_VALID_AT_MS, TEST_ROOT } from "@curlewlabs-com/app-store-jws/testing";
-            import { parseX509Certificate } from "@curlewlabs-com/app-store-jws/x509";
-            const root = parseX509Certificate(appleRootCertificate());
-            if (root === null || !root.isCertificateAuthority) throw new Error("root did not parse");
+            const retiredEntry = "@curlewlabs-com/app-store-jws/x509";
+            await assert.rejects(import(retiredEntry), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
             const result = await verifyAppleSignedData("e30.e30.e30", appleRootCertificate());
             if (result.kind !== "refused") throw new Error("junk was not refused");
             const payload = { signedDate: TEST_CHAIN_VALID_AT_MS, sample: jwsPart({ ok: true }) };

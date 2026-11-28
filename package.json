@@ -15,10 +15,6 @@
       "types": "./dist/apple-signed-data.d.ts",
       "default": "./dist/apple-signed-data.js"
     },
-    "./x509": {
-      "types": "./dist/x509-certificate.d.ts",
-      "default": "./dist/x509-certificate.js"
-    },
     "./testing": {
       "types": "./dist/testing.d.ts",
       "default": "./dist/testing.js"

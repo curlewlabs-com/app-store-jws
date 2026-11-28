@@ -19,10 +19,6 @@ passes. It has no runtime dependencies. Its public entries are:
 - `@curlewlabs-com/app-store-jws` - `verifyAppleSignedData`, which checks one
   JWS against a root certificate you pin, and `appleRootCertificate`, the Apple
   Root CA - G3 bytes to pin.
-- `@curlewlabs-com/app-store-jws/x509` - the strict DER reader the check stands
-  on: it reads one X.509 certificate into the fields a chain check needs, and
-  nothing more. It accepts only DER's one encoding of each element it reads,
-  and refuses anything else.
 - `@curlewlabs-com/app-store-jws/testing` - synthetic signing fixtures for
   integration tests, available in v0.3.0 and later.
 
