@@ -14,7 +14,7 @@ the `x5c` header, and a server has to check that chain before it believes the
 payload.
 
 This package does that check and returns the decoded payload only when it
-passes. It has no runtime dependencies. It is two small modules:
+passes. It has no runtime dependencies. Its public entries are:
 
 - `@curlewlabs-com/app-store-jws` - `verifyAppleSignedData`, which checks one
   JWS against a root certificate you pin, and `appleRootCertificate`, the Apple
@@ -23,6 +23,8 @@ passes. It has no runtime dependencies. It is two small modules:
   on: it reads one X.509 certificate into the fields a chain check needs, and
   nothing more. It accepts only DER's one encoding of each element it reads,
   and refuses anything else.
+- `@curlewlabs-com/app-store-jws/testing` - synthetic signing fixtures for
+  integration tests, available in v0.3.0 and later.
 
 ## Why it exists
 
@@ -95,15 +97,23 @@ export default {
   `bad_payload_signature`, `malformed_payload` or
   `certificate_outside_validity`.
 
-Pass `appleRootCertificate()` as the root in production. A test can pass a root
-of its own, with a chain it signed, to exercise its handler end to end;
-[`test/fixtures/make-test-chain.sh`](test/fixtures/make-test-chain.sh) makes one
-with the OpenSSL CLI.
+Pass `appleRootCertificate()` as the root in production.
 
 `unverifiedAppleClaims(jws)` decodes a JWS payload with no checks at all, for a
 decision that has to come before verification, such as a rate limit keyed on the
 transaction a request names. Nothing it returns has been checked, so nothing it
 returns should decide anything about a purchase.
+
+### Test an integration
+
+Use v0.3.0 or later to import `@curlewlabs-com/app-store-jws/testing` and
+sign synthetic JWS payloads with `signAsAppleTest`. Use
+`TEST_CHAIN_VALID_AT_MS` as the payload's `signedDate` and pass `TEST_ROOT` to
+the verifier in your test. The fixture signing key is public. Trust `TEST_ROOT`
+only in tests. Use `appleRootCertificate()` in production.
+
+`TEST_CHAIN` also supplies chain variants for testing rejection paths.
+`jwsPart` encodes a JSON value as a base64url JWS part.
 
 ## What is verified, and what is not
 
@@ -135,8 +145,9 @@ What it does **not** do:
   checks off, so a payload signed while its certificates were valid stays
   verifiable after they expire. The flip side is that a revoked certificate's
   payloads still verify.
-- **Nothing about which app or environment a payload is for.** A verified
-  payload is something the App Store said, to someone. Check `bundleId`,
+- **Nothing about which app or environment a payload is for.** Verification
+  against the pinned Apple root establishes that the App Store signed the
+  payload. Check `bundleId`,
   `appAppleId` and `environment` (and anything else your server relies on) on
   the payload yourself.
 - **No nested verification.** A notification's `signedTransactionInfo` and
