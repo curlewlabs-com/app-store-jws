@@ -44,8 +44,11 @@ This package is not published to the npm registry. Install a release's tarball
 from GitHub, which pins it by the integrity hash your lockfile records:
 
 ```sh
-npm install https://github.com/curlewlabs-com/app-store-jws/releases/download/v0.3.0/curlewlabs-com-app-store-jws-0.3.0.tgz
+npm install 'https://github.com/curlewlabs-com/app-store-jws/releases/download/<tag>/curlewlabs-com-app-store-jws-<version>.tgz'
 ```
+
+Copy the exact install command from the
+[latest release notes](https://github.com/curlewlabs-com/app-store-jws/releases/latest).
 
 Each release's notes give its tarball's SHA-512 integrity, and the tarball has a
 GitHub build provenance attestation (`gh attestation verify <file> -R

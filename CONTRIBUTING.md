@@ -44,7 +44,7 @@ Release published on it, with the `npm pack` tarball as its asset. The package
 is not on the npm registry: consumers install that asset by its URL.
 
 1. Set the version in the pull request that makes the change: `version` in
-   `package.json` and `package-lock.json`, and the install line in the README.
+   `package.json` and `package-lock.json`.
    A fix is a patch release. Under 0.x, a change to what consumers import is a
    minor release.
 2. After it merges, check its merge commit on `main`: the CI and CodeQL runs on
