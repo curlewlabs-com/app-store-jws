@@ -1,8 +1,9 @@
 # Contributing
 
-Thanks for your interest in improving `app-store-jws`. The bar for a change is
-whether a payload is still returned only when the App Store signed it, and
-anything else is still refused rather than thrown on. Bug fixes, support for a
+Thanks for your interest in improving `app-store-jws`. A change must preserve
+the production guarantee that verification against the pinned Apple root
+accepts only signatures from the App Store. The verifier refuses invalid
+payloads rather than throwing. Bug fixes, support for a
 runtime it does not run on yet, test coverage from more of Apple's real
 certificates, and clearer docs are all welcome.
 

@@ -23,8 +23,8 @@ passes. It has no runtime dependencies. Its public entries are:
   on: it reads one X.509 certificate into the fields a chain check needs, and
   nothing more. It accepts only DER's one encoding of each element it reads,
   and refuses anything else.
-- `@curlewlabs-com/app-store-jws/testing` - the synthetic signing fixtures
-  for integration tests.
+- `@curlewlabs-com/app-store-jws/testing` - synthetic signing fixtures for
+  integration tests, available in v0.3.0 and later.
 
 ## Why it exists
 
@@ -106,11 +106,11 @@ returns should decide anything about a purchase.
 
 ### Test an integration
 
-Import `@curlewlabs-com/app-store-jws/testing` to sign synthetic JWS payloads
-with `signAsAppleTest`. Use `TEST_CHAIN_VALID_AT_MS` as the payload's
-`signedDate` and pass `TEST_ROOT` to the verifier in your test. The fixture
-signing key is public. Trust `TEST_ROOT` only in tests and pin
-`appleRootCertificate()` in production.
+Use v0.3.0 or later to import `@curlewlabs-com/app-store-jws/testing` and
+sign synthetic JWS payloads with `signAsAppleTest`. Use
+`TEST_CHAIN_VALID_AT_MS` as the payload's `signedDate` and pass `TEST_ROOT` to
+the verifier in your test. The fixture signing key is public. Trust `TEST_ROOT`
+only in tests. Use `appleRootCertificate()` in production.
 
 `TEST_CHAIN` also supplies chain variants for testing rejection paths.
 `jwsPart` encodes a JSON value as a base64url JWS part.
@@ -145,8 +145,9 @@ What it does **not** do:
   checks off, so a payload signed while its certificates were valid stays
   verifiable after they expire. The flip side is that a revoked certificate's
   payloads still verify.
-- **Nothing about which app or environment a payload is for.** A verified
-  payload is something the App Store said, to someone. Check `bundleId`,
+- **Nothing about which app or environment a payload is for.** Verification
+  against the pinned Apple root establishes that the App Store signed the
+  payload. Check `bundleId`,
   `appAppleId` and `environment` (and anything else your server relies on) on
   the payload yourself.
 - **No nested verification.** A notification's `signedTransactionInfo` and

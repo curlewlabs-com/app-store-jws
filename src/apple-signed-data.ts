@@ -1,14 +1,14 @@
-// Verifies a JWS signed by the App Store and returns its payload: the signed
-// notification, transaction, and renewal info all use this one format. A payload
-// is returned only when its certificate chain reaches Apple's root, each link
-// carries the marker Apple documents for its role, and the leaf signed exactly
-// these bytes. There is no online revocation check; a certificate is judged at the
-// payload's own signedDate, as Apple's App Store Server Library does with online
-// checks off, so a payload signed while its certificates were valid stays
-// verifiable after they expire.
+// Verifies a JWS against the caller's pinned root and returns its payload. App
+// Store notifications, transactions, and renewal info use this format. A payload
+// is returned only when its certificate chain reaches the pinned root, the
+// intermediate and leaf carry the required role markers, and the leaf signed
+// exactly these bytes. The verifier skips online revocation checks and judges
+// certificate validity at the payload's signedDate, as Apple's App Store
+// Server Library does with online checks off. A payload signed while its
+// certificates were valid stays verifiable after they expire.
 //
-// A signed value is data the App Store said, and says nothing about whether it
-// concerns the caller's app or environment. Callers check those on the payload.
+// Verification against the pinned Apple root establishes that the App Store
+// signed the payload. Callers still check the app and environment.
 //
 // unverifiedAppleClaims reads the same format with none of those checks, for a
 // caller that must act on what a JWS claims before verification can run, such

@@ -33,6 +33,14 @@ describe("verifyAppleSignedData", () => {
     });
   });
 
+  it("round-trips a payload too large to spread as function arguments", async () => {
+    const large = { ...payload, hello: "a".repeat(256 * 1024) };
+    assert.deepEqual(await verifyTest(await signAsAppleTest(large)), {
+      kind: "verified",
+      payload: large,
+    });
+  });
+
   it("refuses a well-made chain ending anywhere but Apple's real root", async () => {
     const forged = await signAsAppleTest(payload);
     assert.deepEqual(
