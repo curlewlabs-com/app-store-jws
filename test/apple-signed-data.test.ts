@@ -17,7 +17,7 @@ import {
   TEST_CHAIN,
   TEST_CHAIN_VALID_AT_MS,
   TEST_ROOT,
-} from "./fixture.ts";
+} from "../src/testing.ts";
 
 const payload = { signedDate: TEST_CHAIN_VALID_AT_MS, hello: "world" };
 

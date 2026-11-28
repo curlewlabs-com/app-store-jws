@@ -7,16 +7,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { appleRootCertificate } from "../src/apple-signed-data.ts";
+import { TEST_ROOT } from "../src/testing.ts";
 import {
   ecdsaSignatureToRaw,
   parseX509Certificate,
 } from "../src/x509-certificate.ts";
-import {
-  REAL_APP_STORE_LEAVES,
-  REAL_WWDR_G6,
-  TEST_LEAF,
-  TEST_ROOT,
-} from "./fixture.ts";
+import { REAL_APP_STORE_LEAVES, REAL_WWDR_G6, TEST_LEAF } from "./fixture.ts";
 
 const OID_ECDSA_SHA384 = "1.2.840.10045.4.3.3";
 const OID_P384 = "1.3.132.0.34";

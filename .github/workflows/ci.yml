@@ -31,7 +31,7 @@ jobs:
       - uses: curlewlabs-com/ci-baseline/typed@c737cbfb15dc18daffdcc34a2f01e114a389643f # v0.3.8
       - run: npm test
       # The tests import the TypeScript source; this proves the tarball a
-      # consumer installs carries both entry points and that they load.
+      # consumer installs carries the entry points and the signing fixture data.
       - name: Install the packed tarball and import it
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
@@ -47,12 +47,21 @@ jobs:
           tar -xzf "$RUNNER_TEMP"/curlewlabs-com-app-store-jws-*.tgz --strip-components=1 \
             -C node_modules/@curlewlabs-com/app-store-jws
           node --input-type=module -e '
+            import assert from "node:assert/strict";
             import { appleRootCertificate, verifyAppleSignedData } from "@curlewlabs-com/app-store-jws";
+            import { signAsAppleTest, TEST_CHAIN_VALID_AT_MS, TEST_ROOT } from "@curlewlabs-com/app-store-jws/testing";
             import { parseX509Certificate } from "@curlewlabs-com/app-store-jws/x509";
             const root = parseX509Certificate(appleRootCertificate());
             if (root === null || !root.isCertificateAuthority) throw new Error("root did not parse");
             const result = await verifyAppleSignedData("e30.e30.e30", appleRootCertificate());
             if (result.kind !== "refused") throw new Error("junk was not refused");
+            const payload = { signedDate: TEST_CHAIN_VALID_AT_MS, sample: "fixture" };
+            const jws = await signAsAppleTest(payload);
+            assert.deepEqual(await verifyAppleSignedData(jws, TEST_ROOT), { kind: "verified", payload });
+            assert.deepEqual(await verifyAppleSignedData(jws, appleRootCertificate()), {
+              kind: "refused",
+              reason: "untrusted_root",
+            });
           '
 
   baseline:
